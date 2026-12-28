@@ -151,8 +151,8 @@ section.sand { background: var(--sand); }
 
 /* Toastmasters – som "The Crew" */
 .crew { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(28px, 6vw, 72px); max-width: 860px; margin: 0 auto; }
-.member { display: grid; justify-items: center; text-align: center; gap: 10px; min-width: 0; }
-.portrait { width: 180px; height: 220px; max-width: 100%; border-radius: 90px 90px 6px 6px; background: var(--sand); border: 8px solid #c9d3cf; display: grid; place-items: center; color: var(--muted); font-size: .8rem; }
+.member { align-content: start; display: grid; justify-items: center; text-align: center; gap: 10px; min-width: 0; }
+.portrait { object-fit: cover; width: 180px; height: 220px; max-width: 100%; border-radius: 90px 90px 6px 6px; background: var(--sand); border: 8px solid #c9d3cf; display: grid; place-items: center; color: var(--muted); font-size: .8rem; }
 .member h3 { font-size: 1.9rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 300; margin-top: 8px; }
 .member .role { font-size: .74rem; text-transform: uppercase; letter-spacing: .22em; font-weight: 500; }
 .member p { color: var(--muted); max-width: 26em; }
@@ -160,6 +160,7 @@ section.sand { background: var(--sand); }
 .crew-note { text-align: center; color: var(--muted); max-width: 36em; margin: 44px auto 0; }
 
 /* Frågor */
+.faq .dress { display: block; width: 100%; height: auto; margin: 16px 0 8px; }
 .faq { max-width: 760px; margin: 0 auto; }
 details { border-bottom: 1px solid var(--line); padding: 20px 0; }
 details:first-child { border-top: 1px solid var(--line); }
@@ -330,7 +331,7 @@ footer small { color: var(--muted); letter-spacing: .14em; text-transform: upper
     <ol class="timeline">
       <li><time>14.00</time><div class="ev"><h3>Vigsel</h3><p>Jonsbergs kyrka. Kom gärna en kvart innan.</p></div></li>
       <li><span class="when">Efter vigseln</span><div class="ev"><h3>Fotografering</h3><p>Utanför kyrkan tar vi bilder med familj, släkt och vänner i olika konstellationer. Stanna gärna kvar en stund, vi vill ha med er alla på bild.</p></div></li>
-      <li><time>16.00</time><div class="ev"><h3>Mingel</h3><p>Arkösunds hotell. Checka in på hotellet eller ditt boende innan minglet, efter det finns ingen tid.</p><a class="link" href="#boende-info">Läs om boendet</a></div></li>
+      <li><time>16.30</time><div class="ev"><h3>Mingel</h3><p>Arkösunds hotell. Checka in på hotellet eller ditt boende innan minglet, efter det finns ingen tid.</p><a class="link" href="#boende-info">Läs om boendet</a></div></li>
       <li><time>17.30</time><div class="ev"><h3>Middag</h3><p>Arkösunds hotell, med tal och skålar.</p></div></li>
       <li><time>22.00</time><div class="ev"><h3>Fest</h3><p>Dansgolvet öppnar. Ta med dina bästa moves!</p></div></li>
       <li><time>00.00</time><div class="ev"><h3>Nattmat</h3><p>Lite mat för att orka dansa hela natten.</p></div></li>
@@ -376,7 +377,7 @@ footer small { color: var(--muted); letter-spacing: .14em; text-transform: upper
         <p class="label">Någonstans att sova för alla</p>
         <h3>Vi pusslar ihop boendet</h3>
         <p>Vi vill att alla ska ha någonstans att sova efter festen. När alla har svarat planerar vi boendet tillsammans med er, så OSA senast 31 maj 2027.</p>
-        <p>Checka in på ditt boende innan minglet kl. 16.00.</p>
+        <p>Checka in på ditt boende innan minglet kl. 16.30.</p>
         <a class="link" href="#boende-info">Läs mer om boendet</a>
       </div>
     </div>
@@ -418,19 +419,19 @@ footer small { color: var(--muted); letter-spacing: .14em; text-transform: upper
     <div class="title"><h2>Kvällens <em>värdar</em></h2><p>Våra toastmasters håller i middagen.</p></div>
     <div class="crew">
       <div class="member">
-        <div class="portrait">Bild kommer</div>
+        <img class="portrait" src="img/alva.jpg" width="492" height="612" alt="Alva Pira" loading="lazy">
         <h3>Alva Pira</h3>
         <span class="role">Toastmaster</span>
-        <p><em class="tbd">Ett par rader om vem Alva är och hur ni känner varandra.</em></p>
+        <p>Alva har varit en del av Ebbas liv i nästan 20 år och är en riktig glädjespridare med energi som aldrig verkar ta slut. Hon är både strukturerad och full av humor, och har definitivt inga problem med att stå i centrum. Med Alva vid rodret kan vi räkna med en kväll fylld av skratt, härlig stämning och förmodligen ett och annat oväntat inslag!</p>
       </div>
       <div class="member">
-        <div class="portrait">Bild kommer</div>
+        <img class="portrait" src="img/dan.jpg" width="492" height="612" alt="Dan Fahmi" loading="lazy">
         <h3>Dan Fahmi</h3>
         <span class="role">Toastmaster</span>
-        <p><em class="tbd">Ett par rader om vem Dan är och hur ni känner varandra.</em></p>
+        <p>Dan och Max har hängt ihop i nästan 20 år, så det känns självklart att ha honom med på ett så viktigt uppdrag. Dan är en genomgod och generös person som gärna bjuder på sig själv. Med en stor portion humor och allmänbildning har han alltid något att bidra med – oavsett om det handlar om ett gott skratt eller en oväntad kunskapslucka som behöver fyllas!</p>
       </div>
     </div>
-    <p class="crew-note">Vill du hålla tal, sjunga eller hitta på något under middagen? Hör av dig till toastmasters på <span class="tm-phone">076-007 47 28</span> senast <em class="tbd">[datum]</em>.</p>
+    <p class="crew-note">Vill du hålla tal, sjunga eller hitta på något under middagen? Hör av dig till toastmasters på <span class="tm-phone">076-007 47 28</span>. Senaste datum för att anmäla tal kommer.</p>
   </div>
 </section>
 
@@ -441,6 +442,7 @@ footer small { color: var(--muted); letter-spacing: .14em; text-transform: upper
       <details open>
         <summary>Vad ska jag ha på mig?</summary>
         <p>Klädkod: <em class="tbd">Kavaj</em>. Septemberkvällar vid havet kan bli kyliga, så ta med något varmt.</p>
+        <img class="dress" src="img/kladkod.jpg" width="1312" height="1199" alt="Inspiration till klädkoden: kostymer i mörka och ljusa färger och långa klänningar, enfärgade och blommiga" loading="lazy">
       </details>
       <details>
         <summary>Får barn följa med?</summary>
@@ -487,9 +489,15 @@ footer small { color: var(--muted); letter-spacing: .14em; text-transform: upper
           </div>
         </article>
         <article>
+          <h3>Pris på hotellet</h3>
+          <div class="txt">
+            <p>Att bo på Arkösunds hotell kostar mellan <b>2&nbsp;300 och 2&nbsp;400&nbsp;kr per rum och natt</b>.</p>
+          </div>
+        </article>
+        <article>
           <h3>Checka in före minglet</h3>
           <div class="txt">
-            <p>Minglet börjar kl. 16.00 på Arkösunds hotell. Efter det finns ingen tid att checka in, så se till att du har checkat in på hotellet eller ditt boende innan minglet.</p>
+            <p>Minglet börjar kl. 16.30 på Arkösunds hotell. Efter det finns ingen tid att checka in, så se till att du har checkat in på hotellet eller ditt boende innan minglet.</p>
           </div>
         </article>
         <article>
