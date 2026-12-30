@@ -160,7 +160,11 @@ section.sand { background: var(--sand); }
 .crew-note { text-align: center; color: var(--muted); max-width: 36em; margin: 44px auto 0; }
 
 /* Frågor */
-.faq .dress { display: block; width: 100%; height: auto; margin: 16px 0 8px; }
+.dress { display: grid; gap: 12px; margin: 16px 0 8px; }
+.dress img { display: block; width: 100%; height: auto; }
+.dress .pair { display: flex; gap: 12px; align-items: flex-start; }
+.dress .pair img { flex: 1150 1 0; min-width: 0; aspect-ratio: 1150 / 1721; }
+.dress .pair img + img { flex-grow: 970; aspect-ratio: 1179 / 2092; }
 .faq { max-width: 760px; margin: 0 auto; }
 details { border-bottom: 1px solid var(--line); padding: 20px 0; }
 details:first-child { border-top: 1px solid var(--line); }
@@ -242,6 +246,8 @@ footer small { color: var(--muted); letter-spacing: .14em; text-transform: upper
   .portrait { width: 140px; height: 172px; border-width: 6px; border-radius: 70px 70px 6px 6px; }
   .member h3 { font-size: 1.6rem; }
   summary { font-size: 1.25rem; }
+  .dress .pair { flex-direction: column; }
+  .dress .pair img, .dress .pair img + img { flex: none; }
   .info article { padding-block: 24px; }
   .subpage .stayimg { margin-bottom: 32px; }
 }
@@ -441,8 +447,14 @@ footer small { color: var(--muted); letter-spacing: .14em; text-transform: upper
     <div class="faq">
       <details open>
         <summary>Vad ska jag ha på mig?</summary>
-        <p><b>Klädkod: Kavaj</b> – med en festlig och färgglad tolkning.</p>
-        <img class="dress" src="img/kladkod.jpg" width="1312" height="1199" alt="Inspiration till klädkoden: kostymer i mörka och ljusa färger och långa klänningar, enfärgade och blommiga" loading="lazy">
+        <p><b>Klädkod:</b> Hel kostym &amp; vadlång eller hellång klänning – gärna med färg!</p>
+        <div class="dress">
+          <img src="img/kladkod-kostym.jpg" width="1254" height="1254" alt="Referensbilder: hela kostymer i grönt, marinblått, beige, vinrött, brunt och ljusblått, med slips eller fluga" loading="lazy">
+          <div class="pair">
+            <img src="img/kladkod-klanning.jpg" width="1150" height="1721" alt="Referensbilder: vadlånga och hellånga klänningar och byxdressar i starka färger" loading="lazy">
+            <img src="img/kladkod-par.jpg" width="1179" height="2092" alt="Referensbilder: par och gäster i kostym och långa klänningar i olika färger" loading="lazy">
+          </div>
+        </div>
       </details>
       <details>
         <summary>Får barn följa med?</summary>
