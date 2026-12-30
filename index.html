@@ -160,11 +160,14 @@ section.sand { background: var(--sand); }
 .crew-note { text-align: center; color: var(--muted); max-width: 36em; margin: 44px auto 0; }
 
 /* Frågor */
-.dress { display: grid; gap: 12px; margin: 16px 0 8px; }
-.dress img { display: block; width: 100%; height: auto; }
-.dress .pair { display: flex; gap: 12px; align-items: flex-start; }
-.dress .pair img { flex: 1150 1 0; min-width: 0; aspect-ratio: 1150 / 1721; }
-.dress .pair img + img { flex-grow: 970; aspect-ratio: 1179 / 2092; }
+.dress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 520px; margin: 16px 0 8px; }
+.dress button { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.dress img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.dress button:focus-visible, .zoom button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.zoom { margin: auto; padding: 0; border: 0; background: none; max-width: 100vw; max-height: 100vh; overflow: visible; cursor: zoom-out; }
+.zoom::backdrop { background: rgba(20, 28, 34, .88); }
+.zoom img { display: block; width: auto; height: auto; max-width: 94vw; max-height: 90vh; max-height: 90dvh; }
+.zoom button { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; color: #1d2a33; font-size: 1.5rem; line-height: 1; cursor: pointer; }
 .faq { max-width: 760px; margin: 0 auto; }
 details { border-bottom: 1px solid var(--line); padding: 20px 0; }
 details:first-child { border-top: 1px solid var(--line); }
@@ -246,8 +249,7 @@ footer small { color: var(--muted); letter-spacing: .14em; text-transform: upper
   .portrait { width: 140px; height: 172px; border-width: 6px; border-radius: 70px 70px 6px 6px; }
   .member h3 { font-size: 1.6rem; }
   summary { font-size: 1.25rem; }
-  .dress .pair { flex-direction: column; }
-  .dress .pair img, .dress .pair img + img { flex: none; }
+  .dress { gap: 8px; }
   .info article { padding-block: 24px; }
   .subpage .stayimg { margin-bottom: 32px; }
 }
@@ -448,12 +450,11 @@ footer small { color: var(--muted); letter-spacing: .14em; text-transform: upper
       <details open>
         <summary>Vad ska jag ha på mig?</summary>
         <p><b>Klädkod:</b> Hel kostym &amp; vadlång eller hellång klänning – gärna med färg!</p>
+        <p>Tryck på en bild för att se den större.</p>
         <div class="dress">
-          <img src="img/kladkod-kostym.jpg" width="1254" height="1254" alt="Referensbilder: hela kostymer i grönt, marinblått, beige, vinrött, brunt och ljusblått, med slips eller fluga" loading="lazy">
-          <div class="pair">
-            <img src="img/kladkod-klanning.jpg" width="1150" height="1721" alt="Referensbilder: vadlånga och hellånga klänningar och byxdressar i starka färger" loading="lazy">
-            <img src="img/kladkod-par.jpg" width="1179" height="2092" alt="Referensbilder: par och gäster i kostym och långa klänningar i olika färger" loading="lazy">
-          </div>
+          <button type="button" aria-label="Visa kostymerna större"><img src="img/kladkod-kostym.jpg" width="1254" height="1254" alt="Referensbilder: hela kostymer i grönt, marinblått, beige, vinrött, brunt och ljusblått, med slips eller fluga" loading="lazy"></button>
+          <button type="button" aria-label="Visa klänningarna större"><img src="img/kladkod-klanning.jpg" width="1150" height="1721" alt="Referensbilder: vadlånga och hellånga klänningar och byxdressar i starka färger" loading="lazy"></button>
+          <button type="button" aria-label="Visa paren större"><img src="img/kladkod-par.jpg" width="1179" height="2092" alt="Referensbilder: par och gäster i kostym och långa klänningar i olika färger" loading="lazy"></button>
         </div>
       </details>
       <details>
@@ -524,6 +525,8 @@ footer small { color: var(--muted); letter-spacing: .14em; text-transform: upper
   </section>
 </main>
 
+<dialog class="zoom" id="zoom" aria-label="Förstorad bild"><button type="button" aria-label="Stäng">×</button><img src="data:," alt=""></dialog>
+
 <footer>
   <p class="script">Ebba &amp; Max</p>
   <small>4 september 2027 · Jonsberg &amp; Arkösund</small>
@@ -568,6 +571,17 @@ footer small { color: var(--muted); letter-spacing: .14em; text-transform: upper
     else window.scrollTo(0, 0);
     onScroll();
   });
+
+  // Referensbilderna till klädkoden öppnas i större format. Klick, Esc eller krysset stänger.
+  var zoom = document.getElementById("zoom"), zoomImg = zoom.querySelector("img");
+  document.querySelectorAll(".dress button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var i = b.querySelector("img");
+      zoomImg.src = i.src; zoomImg.alt = i.alt;
+      zoom.showModal();
+    });
+  });
+  zoom.addEventListener("click", function () { zoom.close(); });
 
   function route() {
     var hash = location.hash;
